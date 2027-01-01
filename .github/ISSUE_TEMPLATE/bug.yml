@@ -1,0 +1,77 @@
+name: 代码 Bug
+description: 构建失败、崩溃、行为与文档不一致等代码层面的问题。环境问题、"我连不上"请去 Discussions。
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        这个 Issue 区**只收代码 bug**（构建失败、闪退、功能行为与文档不符、日志里能看出是本项目代码的问题）。
+        **不属于这里的**：节点/面板配置、防火墙、账号登录、整合包兼容、求配置——请发到 Discussions。
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 先确认
+      options:
+        - label: 我搜过 Issues，没找到重复报告
+          required: true
+        - label: 我用的是本项目的构建（不是官方 PCL），版本号写在下面的「版本」里
+          required: true
+        - label: 这不是环境 / 节点 / 面板 / 账号类问题（那些请去 Discussions）
+          required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: 版本
+      description: 设置 → 关于 里显示的版本，或 Release 包名
+      placeholder: 2.14.0.0-frpc-link.2
+    validations:
+      required: true
+
+  - type: input
+    id: base
+    attributes:
+      label: 构建来源
+      description: 官方 Release 包 / 自己编译 / CI 产物
+      placeholder: Release 包 PCL-frpc-link-2.14.0.0-frpc-link.2-experimental.zip
+    validations:
+      required: true
+
+  - type: textarea
+    id: what
+    attributes:
+      label: 现象
+      description: 发生了什么，与预期差在哪
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 打开 PCL → 设置 → 联机，填入 …
+        2. 点「保存并测试」
+        3. 出现 …
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志片段
+      description: |
+        `PCL\Log*.txt` 里相关的几行（尤其 `frpc |` 开头的）。
+        **提交前删掉自己的节点地址、隧道名、访问密钥、user 值。**
+      render: text
+    validations:
+      required: false
+
+  - type: textarea
+    id: env
+    attributes:
+      label: 环境
+      description: Windows 版本、.NET Framework 版本、是否自己编译（含 MSBuild 版本）
+    validations:
+      required: false

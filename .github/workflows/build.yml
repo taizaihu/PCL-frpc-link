@@ -1,0 +1,68 @@
+name: Build
+
+# 本工作流只做「能编译 + 出实验性包」两件事。
+# 注意：这里**不注入**任何密钥。公开仓库的 CI 产物是所有人可下载的，不能把 API Key 打进 exe。
+# 正版登录使用源码内置的公开 OAuth Device Code ClientId；CurseForge 需要用户自行设置 PCL_CURSEFORGE_API_KEY。
+
+on:
+   workflow_dispatch:
+
+jobs:
+  build:
+    name: Build (Release, experimental)
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          submodules: recursive
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+        with:
+          msbuild-architecture: x64
+
+      - name: Restore NuGet
+        run: |
+          dotnet restore MeloongCore\Shared\MeloongCore.csproj
+          dotnet restore MeloongCore\Wpf\MeloongCore.Wpf.csproj
+          dotnet restore PCLCS\PCLCS.csproj
+
+      - name: Build
+        # 与 DEVELOPMENT.md「从零验证」保持同一套命令，避免文档与 CI 各说各话
+        run: msbuild "Plain Craft Launcher 2.sln" -t:Rebuild -p:Configuration=Release -v:m -nologo
+
+      - name: Verify output
+        shell: pwsh
+        run: |
+          $exe = "Plain Craft Launcher 2\bin\Plain Craft Launcher 2.exe"
+          if (-not (Test-Path $exe)) { throw "构建产物不存在：$exe" }
+          Get-Item $exe | Select-Object Name, Length, LastWriteTime
+
+      - name: Package (exe + docs + screenshots)
+        shell: pwsh
+        run: |
+          $ver = "2.14.0.0-frpc-link.2"
+          $out = "PCL-frpc-link-$ver-experimental"
+          New-Item -ItemType Directory -Path $out -Force | Out-Null
+          Copy-Item "Plain Craft Launcher 2\bin\Plain Craft Launcher 2.exe" $out
+          Copy-Item README.md, CHANGELOG.md, LICENCE, "保姆级教程.md" -Destination $out
+          Copy-Item docs -Destination $out -Recurse
+          # 只发空模板，绝不带真实 token；frpc 由程序首次运行自动下载，不打包
+          New-Item -ItemType Directory -Path "$out\PCL\Link" -Force | Out-Null
+          Copy-Item "docs\Link.ini.example" -Destination "$out\PCL\Link\Link.ini.example"
+          Compress-Archive -Path "$out\*" -DestinationPath "$out.zip" -Force
+          $hash = (Get-FileHash "$out.zip" -Algorithm SHA256).Hash
+          "$hash  $out.zip" | Out-File "$out.zip.sha256.txt" -Encoding utf8
+          "SHA256: $hash" | Out-File $env:GITHUB_STEP_SUMMARY -Append
+          echo "sha256=$hash" >> $env:GITHUB_ENV
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PCL-frpc-link-2.14.0.0-frpc-link.2-experimental
+          path: |
+            PCL-frpc-link-2.14.0.0-frpc-link.2-experimental.zip
+            PCL-frpc-link-2.14.0.0-frpc-link.2-experimental.zip.sha256.txt

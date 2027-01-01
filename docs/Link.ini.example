@@ -1,0 +1,31 @@
+; PCL\Link\Link.ini —— 联机配置模板
+; 本文件是模板，不含真实密钥，可以随仓库分发。
+; 运行时生成的 PCL\Link\Link.ini 是含密钥的文件，请勿外传、勿提交。
+; 第一次在「设置 → 联机」里点「保存并测试」时，PCL 会自动在 exe 同级生成 PCL\Link\Link.ini。
+;
+; 字段来源：穿透面板给出的 frpc 配置原文
+;   ServerAddr = 原文 serverAddr（节点域名，不含端口）
+;   ServerPort = 原文 serverPort（各节点不同，常见 7000 / 7200）
+;   RemotePort = 原文 remotePort（该隧道分配到的公网端口）
+;   Token      = 原文 auth.token（必填）
+;   User       = 原文 user（部分服务商用来区分用户，没有就留空）
+;   ProxyName  = 原文 proxies.name（隧道名）
+;   DnsServer  = 原文 dnsServer，没给就留空
+;   Tls        = 原文 tls.enable，false 就写 false
+;   McPort     = 隧道要指向的本地端口
+;   用「对局域网开放」时：填聊天框显示的那五位端口，每次开都会变
+;   用独立服务端时：填 server.properties 里的 server-port，通常 25565
+;   FrpcUrl    = 可选。frpc 自动下载地址，留空用官方 GitHub 发行包，可换国内镜像
+
+[Frpc]
+ExePath    = PCL\Link\frpc.exe
+FrpcUrl    =
+ServerAddr = 你的节点域名（例如 cn-hk-1.openfrp.net）
+ServerPort = 7000
+RemotePort = 面板分配给这条隧道的公网端口
+Token      = 你的访问密钥
+User       = 面板的 user（没有就留空）
+ProxyName  = 你的隧道名
+DnsServer  =
+Tls        = false
+McPort     = 25565

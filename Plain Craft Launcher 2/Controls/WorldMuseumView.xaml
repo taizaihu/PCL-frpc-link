@@ -1,0 +1,126 @@
+<UserControl x:Class="WorldMuseumView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:PCL">
+    <Grid Background="#141C1C" TextElement.Foreground="#F7EACF">
+        <Grid Margin="21,16" MaxWidth="1120">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <DockPanel Margin="0,0,0,12">
+                <local:MyButton x:Name="BtnBack" DockPanel.Dock="Right" MinWidth="62" Height="30" Text="返回" Background="#F7EACF" Margin="9,0,0,0" VerticalAlignment="Center" />
+                <StackPanel>
+                    <TextBlock Text="世界博物馆" FontSize="25" FontWeight="Bold" Foreground="#F7EACF" />
+                    <TextBlock x:Name="LabInstance" Text="当前 Minecraft 实例的单人存档" Margin="1,4,0,0" Foreground="#AEC2AC" />
+                </StackPanel>
+            </DockPanel>
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1*" MaxWidth="230" />
+                    <ColumnDefinition Width="12" />
+                    <ColumnDefinition Width="2.2*" />
+                </Grid.ColumnDefinitions>
+                <Border Background="#24302D" CornerRadius="10" Padding="8">
+                    <DockPanel>
+                        <DockPanel DockPanel.Dock="Top" Margin="4,2,0,6">
+                            <local:MyButton x:Name="BtnReload" DockPanel.Dock="Right" Text="刷新" Padding="8,4" Background="#F7EACF" />
+                            <TextBlock x:Name="LabCount" Text="存档" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="#F7EACF" />
+                        </DockPanel>
+                        <ListBox x:Name="WorldList" BorderThickness="0" Background="Transparent"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                 VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling">
+                            <ListBox.ItemContainerStyle>
+                                <Style TargetType="ListBoxItem">
+                                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                    <Setter Property="Padding" Value="0" />
+                                    <Setter Property="Margin" Value="0,0,0,4" />
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="ListBoxItem">
+                                                <Border x:Name="ItemSurface" Background="#2C3A35" CornerRadius="6" Padding="9,7">
+                                                    <ContentPresenter />
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="ItemSurface" Property="Background" Value="#394D42" /></Trigger>
+                                                    <Trigger Property="IsSelected" Value="True"><Setter TargetName="ItemSurface" Property="Background" Value="#516D59" /></Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </ListBox.ItemContainerStyle>
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Foreground="#F7EACF" />
+                                        <TextBlock Text="{Binding DateLabel}" Margin="0,3,0,0" FontSize="11" TextTrimming="CharacterEllipsis" Foreground="#D7E1CC" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </DockPanel>
+                </Border>
+                <local:MyScrollViewer Grid.Column="2" x:Name="DetailScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel>
+                        <Border x:Name="EmptyState" CornerRadius="10" Background="#24302D" Padding="15,18">
+                            <TextBlock x:Name="LabEmpty" Text="请选择 Minecraft 实例。" TextWrapping="Wrap" Foreground="#F7EACF" />
+                        </Border>
+                        <StackPanel x:Name="WorldDetail" Visibility="Collapsed">
+                            <Border CornerRadius="10" Height="155" Background="#344A3F" ClipToBounds="True">
+                                <Grid>
+                                    <Grid.Background>
+                                        <ImageBrush x:Name="CoverBrush" Stretch="UniformToFill" />
+                                    </Grid.Background>
+                                    <Grid>
+                                        <Grid.Background>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                <GradientStop Color="#16101915" Offset="0" />
+                                                <GradientStop Color="#DF101915" Offset="1" />
+                                            </LinearGradientBrush>
+                                        </Grid.Background>
+                                    </Grid>
+                                    <DockPanel VerticalAlignment="Bottom" Margin="13,9">
+                                        <Image x:Name="Stamp" DockPanel.Dock="Right" Width="43" Height="43" Margin="7,0,0,0" VerticalAlignment="Bottom" />
+                                        <StackPanel>
+                                            <TextBlock x:Name="LabWorldName" TextTrimming="CharacterEllipsis" FontSize="23" FontWeight="Bold" Foreground="#FFF0D1" />
+                                            <TextBlock x:Name="LabWorldMeta" Margin="0,3,0,0" Foreground="#D8E3CC" TextTrimming="CharacterEllipsis" />
+                                        </StackPanel>
+                                    </DockPanel>
+                                </Grid>
+                            </Border>
+                            <WrapPanel Margin="0,9,0,1">
+                                <local:MyButton x:Name="BtnPlay" Text="继续游玩" Padding="11,6" Background="#F7EACF" Margin="0,0,7,5" />
+                                <local:MyButton x:Name="BtnPin" Text="用于联机明信片" Padding="11,6" Background="#F7EACF" Margin="0,0,7,5" />
+                                <local:MyButton x:Name="BtnOpenWorld" Text="存档目录" Padding="11,6" Background="#F7EACF" Margin="0,0,0,5" />
+                            </WrapPanel>
+                            <TextBlock x:Name="LabStatus" Foreground="#D7E3BE" Margin="0,2,0,6" TextWrapping="Wrap" />
+                            <Border CornerRadius="9" Background="#24302D" Padding="10,8">
+                                <StackPanel>
+                                    <DockPanel Margin="0,0,0,6">
+                                        <local:MyButton x:Name="BtnAddPhotos" DockPanel.Dock="Right" Text="添加截图" Padding="8,4" Background="#F7EACF" Margin="7,0,0,0" />
+                                        <TextBlock Text="世界相册" VerticalAlignment="Center" FontSize="15" FontWeight="SemiBold" Foreground="#F7EACF" />
+                                    </DockPanel>
+                                    <TextBlock x:Name="LabAlbum" Text="添加属于这个世界的截图。" Foreground="#AEC2AC" TextWrapping="Wrap" />
+                                    <ListBox x:Name="PhotoList" BorderThickness="0" Background="Transparent"
+                                             ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Disabled">
+                                        <ListBox.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" /></ItemsPanelTemplate></ListBox.ItemsPanel>
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border CornerRadius="5" Width="70" Height="42" Margin="2,2">
+                                                    <Border.Background><ImageBrush ImageSource="{Binding Thumbnail}" Stretch="UniformToFill" /></Border.Background>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                    <local:MyButton x:Name="BtnSetCover" Text="设为封面" IsEnabled="False" HorizontalAlignment="Left"
+                                                    Padding="9,5" Margin="0,5,0,0" Background="#F7EACF" />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </StackPanel>
+                </local:MyScrollViewer>
+            </Grid>
+        </Grid>
+    </Grid>
+</UserControl>
