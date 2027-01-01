@@ -86,7 +86,7 @@ MSBuild.exe "Plain Craft Launcher 2.sln" /p:Configuration=Release /v:m /nologo
 
 ---
 
-## 房主：三步开房
+## 房主：三步开房（这只是特殊情况下 自己手动修改的教程 此开源项目 已经保留了逻辑 如果检测到你账户名下有隧道，就自动填入配置 ）
 
 ### 第 0 步（只做一次）：准备穿透隧道并填配置
 
